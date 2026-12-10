@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>ROB RUN Optimization</title>
+<style>
+:root{--ink:#111;--muted:#666;--line:#e7e7e7;--soft:#f6f6f6;--lime:#c8ff35;--white:#fff;--radius:18px;--shadow:0 12px 35px rgba(0,0,0,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 24px}.topbar{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:-.7px;font-size:19px}.brand span{background:var(--lime);padding:4px 8px;border-radius:6px;margin-left:4px}.nav{display:flex;gap:22px;color:#444;font-size:13px;font-weight:700}.nav a{color:inherit;text-decoration:none}.theme-picker{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:#111;font-size:12px;font-weight:800;max-width:145px}.hero{padding:76px 0 52px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1.6px;font-weight:900;text-transform:uppercase;color:#555}.dot{width:8px;height:8px;background:var(--lime);border-radius:50%}h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-3.8px;margin:18px 0 20px;font-weight:950}.hero p{color:#555;max-width:590px;font-size:17px;margin:0 0 28px}.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:14px 19px;font-weight:800;text-decoration:none}.hero-card{background:#f7f7f7;border:1px solid var(--line);border-radius:24px;padding:25px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:230px;height:230px;border:36px solid var(--lime);border-radius:50%;right:-65px;top:-70px;opacity:.8}.hero-card>*{position:relative;z-index:1}.bigmark{font-size:76px;line-height:1;font-weight:950;letter-spacing:-8px}.hero-card small{color:#666;font-weight:700;letter-spacing:1px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:9px;font-size:12px;font-weight:800}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:24px 0 18px}.section-head h2{font-size:27px;letter-spacing:-1px;margin:0;font-weight:900}.section-head p{margin:0;color:var(--muted);font-size:13px}.builder{display:grid;grid-template-columns: .92fr 1.08fr;gap:20px;align-items:start;padding-bottom:70px}.panel{border:1px solid var(--line);border-radius:var(--radius);padding:23px;background:#fff;box-shadow:var(--shadow)}.panel h3{margin:0 0 5px;font-size:18px;letter-spacing:-.4px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}.field{margin:0 0 16px}.field label{display:block;font-size:12px;font-weight:850;margin:0 0 7px}.field select,.field input[type=number]{width:100%;border:1px solid #ddd;border-radius:9px;padding:12px;background:#fff;color:#111;outline:none}.field select:focus,.field input:focus{border-color:#111;box-shadow:0 0 0 3px rgba(200,255,53,.35)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.range-line{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:8px}.field input[type=range]{width:100%;accent-color:#111}.generate{width:100%;padding:14px;background:var(--lime);border:0;border-radius:10px;font-weight:950;margin-top:3px}.hint{font-size:11px;color:#777;margin:12px 0 0}.result-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.pill{background:#f1f1f1;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:850}.result-empty{background:var(--soft);border:1px dashed #d8d8d8;border-radius:13px;padding:26px;color:#666;text-align:center}.result{display:none}.result.show{display:block}.result-empty.hide{display:none}.result h3{font-size:22px;margin:0 0 4px}.result-desc{color:#666;font-size:13px;margin:0 0 17px}.setting-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.setting{background:#f7f7f7;border-radius:10px;padding:12px}.setting small{display:block;color:#777;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}.setting strong{display:block;margin-top:4px;font-size:14px}.result-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.secondary{border:1px solid #ddd;background:#fff;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:850}.note{font-size:12px;color:#666;background:#fbfbfb;border-left:3px solid var(--lime);padding:12px 14px;margin-top:16px}.guide{padding:58px 0;background:#f7f7f7;border-top:1px solid var(--line)}.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.guide-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.num{font-size:11px;color:#888;font-weight:900;letter-spacing:1px}.guide-card h3{font-size:16px;margin:8px 0 6px}.guide-card p{font-size:13px;color:#666;margin:0}.footer{padding:24px 0;color:#777;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer b{color:#111}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:800px){.hero,.builder{grid-template-columns:1fr}.hero{padding:52px 0 35px}.hero-card{min-height:210px}.nav{gap:12px}.nav a:nth-child(2){display:none}.setting-list{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.wrap{padding:0 16px}.topbar{height:62px}.nav{font-size:11px;gap:9px}.hero p{font-size:15px}h1{letter-spacing:-2.5px}.panel{padding:17px}.two,.setting-list,.guide-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:5px}}
+
+/* Animated white ROB RUN promo banners */
+.promo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 auto 54px}
+.promo-banner{min-height:132px;position:relative;overflow:hidden;border:1px solid #e6e6e6;border-radius:16px;background:#fff;padding:18px 19px;box-shadow:0 8px 26px rgba(0,0,0,.035);isolation:isolate}
+.promo-banner:before{content:"";position:absolute;inset:0 auto 0 -45%;width:35%;background:linear-gradient(90deg,transparent,rgba(200,255,53,.28),transparent);transform:skewX(-20deg);animation:bannerSweep 5.5s ease-in-out infinite;z-index:-1}
+.promo-kicker{font-size:10px;font-weight:950;letter-spacing:1.5px;color:#777;text-transform:uppercase}
+.promo-banner h3{font-size:19px;line-height:1.05;letter-spacing:-.7px;margin:9px 0 5px;max-width:78%}
+.promo-banner p{font-size:12px;color:#666;margin:0;max-width:78%}
+.promo-art{position:absolute;right:15px;bottom:15px;width:72px;height:72px;display:grid;place-items:center}
+.target-art{border:1px solid #ddd;border-radius:50%;animation:targetPulse 2.8s ease-in-out infinite}
+.target-art:before,.target-art:after{content:"";position:absolute;border:1px solid #d6d6d6;border-radius:50%}
+.target-art:before{inset:12px}.target-art:after{inset:25px;border-color:#111;background:var(--lime);box-shadow:0 0 0 5px rgba(200,255,53,.16)}
+.target-cross:before,.target-cross:after{content:"";position:absolute;background:#111;opacity:.7}
+.target-cross:before{width:1px;height:90px}.target-cross:after{height:1px;width:90px}
+.speed-art{border:1px solid #e5e5e5;border-radius:12px;transform:skewX(-12deg)}
+.speed-art i{height:5px;border-radius:9px;background:#111;position:absolute;left:10px;animation:speedLine 1.8s ease-in-out infinite}
+.speed-art i:nth-child(1){top:18px;width:42px}.speed-art i:nth-child(2){top:32px;width:29px;animation-delay:.2s}.speed-art i:nth-child(3){top:46px;width:50px;animation-delay:.4s}
+.speed-art b{position:absolute;right:8px;bottom:7px;width:13px;height:13px;border-radius:50%;background:var(--lime);border:2px solid #111}
+.loadout-art{border:1px solid #e5e5e5;border-radius:50%;animation:loadoutSpin 12s linear infinite}
+.loadout-art:before{content:"";width:42px;height:42px;border:7px dotted #111;border-radius:50%}
+.loadout-art:after{content:"";position:absolute;width:12px;height:12px;background:var(--lime);border:2px solid #111;border-radius:50%}
+@keyframes bannerSweep{0%,20%{left:-45%}65%,100%{left:125%}}
+@keyframes targetPulse{0%,100%{transform:scale(.94);box-shadow:0 0 0 0 rgba(200,255,53,0)}50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(200,255,53,.13)}}
+@keyframes speedLine{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(7px);opacity:1}}
+@keyframes loadoutSpin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.promo-strip{grid-template-columns:1fr;margin-bottom:38px}.promo-banner{min-height:118px}}
+@media(prefers-reduced-motion:reduce){.promo-banner:before,.target-art,.speed-art i,.loadout-art{animation:none!important}}
+
+
+/* Theme selector: light, dark and operating-system preference */
+body,.topbar,.panel,.promo-banner,.guide,.guide-card,.hero-card,.stat,.field select,.field input[type=number],.secondary,.theme-picker{transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+body[data-theme="dark"]{background:#101010;color:#f5f5f5;--ink:#f5f5f5;--muted:#aaa;--line:#303030;--soft:#1c1c1c;--shadow:0 12px 35px rgba(0,0,0,.24)}
+body[data-theme="dark"] .cta{background:var(--lime);color:#111}
+body[data-theme="dark"] .topbar{border-color:#303030}
+body[data-theme="dark"] .nav{color:#ddd}
+body[data-theme="dark"] .hero p,body[data-theme="dark"] .eyebrow,body[data-theme="dark"] .section-head p,body[data-theme="dark"] .sub,body[data-theme="dark"] .guide-card p,body[data-theme="dark"] #about p,body[data-theme="dark"] .footer,body[data-theme="dark"] .promo-banner p{color:#aaa!important}
+body[data-theme="dark"] .hero-card,body[data-theme="dark"] .guide{background:#181818;border-color:#303030}
+body[data-theme="dark"] .panel,body[data-theme="dark"] .promo-banner,body[data-theme="dark"] .guide-card{background:#151515;border-color:#303030}
+body[data-theme="dark"] .stat,body[data-theme="dark"] .setting,body[data-theme="dark"] .result-empty,body[data-theme="dark"] .note{background:#202020;color:#eee;border-color:#383838}
+body[data-theme="dark"] .field select,body[data-theme="dark"] .field input[type=number],body[data-theme="dark"] .secondary,body[data-theme="dark"] .theme-picker{background:#202020;color:#f5f5f5;border-color:#444}
+body[data-theme="dark"] .setting small{color:#aaa}
+body[data-theme="dark"] .promo-banner:before{opacity:.55}
+body[data-theme="dark"] .footer b{color:#fff}
+@media(prefers-color-scheme:dark){body[data-theme="system"]{background:#101010;color:#f5f5f5;--ink:#f5f5f5;--muted:#aaa;--line:#303030;--soft:#1c1c1c;--shadow:0 12px 35px rgba(0,0,0,.24)}body[data-theme="system"] .cta{background:var(--lime);color:#111}body[data-theme="system"] .topbar{border-color:#303030}body[data-theme="system"] .nav{color:#ddd}body[data-theme="system"] .hero p,body[data-theme="system"] .eyebrow,body[data-theme="system"] .section-head p,body[data-theme="system"] .sub,body[data-theme="system"] .guide-card p,body[data-theme="system"] #about p,body[data-theme="system"] .footer,body[data-theme="system"] .promo-banner p{color:#aaa!important}body[data-theme="system"] .hero-card,body[data-theme="system"] .guide{background:#181818;border-color:#303030}body[data-theme="system"] .panel,body[data-theme="system"] .promo-banner,body[data-theme="system"] .guide-card{background:#151515;border-color:#303030}body[data-theme="system"] .stat,body[data-theme="system"] .setting,body[data-theme="system"] .result-empty,body[data-theme="system"] .note{background:#202020;color:#eee;border-color:#383838}body[data-theme="system"] .field select,body[data-theme="system"] .field input[type=number],body[data-theme="system"] .secondary,body[data-theme="system"] .theme-picker{background:#202020;color:#f5f5f5;border-color:#444}body[data-theme="system"] .setting small{color:#aaa}body[data-theme="system"] .footer b{color:#fff}}
+@media(prefers-reduced-motion:reduce){body,.topbar,.panel,.promo-banner,.guide,.guide-card,.hero-card,.stat,.field select,.field input[type=number],.secondary,.theme-picker{transition:none}}
+
+</style>
+</head>
+<body>
+<header class="topbar wrap"><div class="brand">ROB RUN <span>Optimization</span></div><nav class="nav"><a href="#builder">Подбор настроек</a><a href="#how">Как это работает</a><a href="#about">О проекте</a><label class="sr-only" for="themeSelect" style="position:absolute;left:-9999px">Тема сайта</label><select class="theme-picker" id="themeSelect" aria-label="Тема сайта"><option value="system">Системный</option><option value="light">Белый</option><option value="dark">Чёрный</option></select></nav></header>
+<main>
+<section class="hero wrap"><div><div class="eyebrow"><i class="dot"></i> PLAYER CONFIG TOOL</div><h1>Твой ПК.<br>Твой PvP.</h1><p>Подбери стартовые настройки ROB RUN под своё железо и стиль игры. Выбери комплектующие — получи понятный список параметров, который можно выставить в игре.</p><a class="cta" href="#builder">Подобрать настройки <span>↘</span></a></div><div class="hero-card"><div><small>ROB RUN / CONFIGURATION</small><div class="bigmark">RR<span style="color:#b4e92c">.</span></div></div><div class="stats"><span class="stat">FPS / STABILITY</span><span class="stat">PVP / VISIBILITY</span><span class="stat">PC / HARDWARE</span></div></div></section>
+<section class="wrap promo-strip" aria-label="ROB RUN игровые возможности">
+ <article class="promo-banner"><div class="promo-kicker">ROB RUN · PVP READY</div><h3>Держи прицел под контролем</h3><p>Настрой чувствительность под свою мышь и привычный стиль игры.</p><div class="promo-art target-art"><span class="target-cross"></span></div></article>
+ <article class="promo-banner"><div class="promo-kicker">ROB RUN · PERFORMANCE</div><h3>Плавность без лишнего</h3><p>Подбери графику под свой ПК и частоту монитора.</p><div class="promo-art speed-art"><i></i><i></i><i></i><b></b></div></article>
+ <article class="promo-banner"><div class="promo-kicker">ROB RUN · YOUR SETUP</div><h3>Собери свой профиль</h3><p>Комплектующие, DPI и игровой стиль — в одном конфигураторе.</p><div class="promo-art loadout-art"></div></article>
+</section>
+<section class="wrap" id="builder"><div class="section-head"><div><h2>Сборка конфигурации</h2><p>Укажи комплектующие и параметры своего монитора.</p></div><p>01 — ТВОЁ ОБОРУДОВАНИЕ</p></div>
+<div class="builder"><div class="panel"><h3>Характеристики ПК</h3><p class="sub">Если не знаешь точную модель, выбери ближайший вариант.</p>
+<div class="field"><label for="gpu">Видеокарта (GPU)</label><select id="gpu"><option value="entry">GTX 1050 / 1650 и аналогичные</option><option value="mid">GTX 1660 / RTX 2060 / RTX 3050</option><option value="3060ti" selected>RTX 3060 Ti</option><option value="upper">RTX 3070 / 4060 Ti / 4070</option><option value="high">RTX 4080 / 4090 / 5080 и выше</option><option value="amd">AMD Radeon (средний/высокий класс)</option></select></div>
+<div class="field"><label for="cpu">Процессор (CPU)</label><select id="cpu"><option value="older">Старый 4-ядерный / начальный</option><option value="mid" selected>Средний: Ryzen 5 / Core i5</option><option value="strong">Мощный: Ryzen 7 / Core i7</option><option value="top">Топовый: Ryzen 9 / Core i9</option><option value="unknown">Не знаю</option></select></div>
+<div class="two"><div class="field"><label for="ram">Оперативная память</label><select id="ram"><option value="8">8 ГБ</option><option value="16" selected>16 ГБ</option><option value="32">32 ГБ</option><option value="64">64 ГБ или больше</option></select></div><div class="field"><label for="res">Разрешение</label><select id="res"><option value="1080" selected>1920×1080</option><option value="1440">2560×1440</option><option value="4k">3840×2160</option></select></div></div>
+<div class="two"><div class="field"><label for="hz">Частота монитора</label><select id="hz"><option value="60">60 Гц</option><option value="75">75 Гц</option><option value="120">120 Гц</option><option value="144" selected>144 Гц</option><option value="165">165 Гц</option><option value="240">240 Гц</option><option value="360">360 Гц</option></select></div><div class="field"><label for="dpi">DPI мыши</label><input id="dpi" type="number" min="100" max="26000" step="50" value="650"></div></div>
+<div class="field"><label for="style">Твой стиль игры</label><select id="style"><option value="balanced" selected>Универсально — все дистанции</option><option value="close">Ближний бой / активный раш</option><option value="range">Средняя и дальняя дистанция</option><option value="fps">Приоритет стабильного FPS</option></select></div>
+<div class="field"><div class="range-line"><label for="priority">Приоритет графики</label><span id="priorityValue">Баланс</span></div><input id="priority" type="range" min="0" max="2" value="1" step="1"></div>
+<button class="generate" id="generate">СОБРАТЬ МОИ НАСТРОЙКИ ↗</button><p class="hint">Подсказка: характеристики можно посмотреть в Windows → Диспетчер задач → Производительность.</p></div>
+<div class="panel"><div class="result-top"><div><h3>Твой результат</h3><p class="sub" style="margin:3px 0 0">Рекомендованный профиль ROB RUN</p></div><span class="pill">02 — CONFIG</span></div>
+<div class="result-empty" id="empty">Заполни характеристики слева и нажми «Собрать мои настройки». Здесь появится персональный список графики и управления.</div>
+<div class="result" id="result"><h3 id="profileTitle">PvP Balanced</h3><p class="result-desc" id="profileDesc"></p><div class="setting-list" id="settings"></div><div class="note" id="reason"></div><div class="result-actions"><button class="secondary" id="copy">Скопировать настройки</button><button class="secondary" id="print">Печать / PDF</button></div></div>
+</div></div></section>
+<section class="wrap" style="padding-bottom:48px">
+ <article class="promo-banner" style="min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+  <div><div class="promo-kicker">ROB RUN OPTIMIZATION · CONFIG CHECK</div><h3 style="max-width:none;margin:7px 0 4px">Хороший конфиг начинается с твоего железа.</h3><p style="max-width:none">Сравни рекомендации с реальной производительностью в игре и меняй параметры постепенно.</p></div>
+  <div class="promo-art target-art" style="position:relative;right:auto;bottom:auto;flex:0 0 72px"><span class="target-cross"></span></div>
+ </article>
+</section>
+<section class="guide" id="how"><div class="wrap"><div class="section-head"><div><h2>Как пользоваться</h2><p>Три простых шага — и конфигурация готова.</p></div><p>03 — GUIDE</p></div><div class="guide-grid"><article class="guide-card"><span class="num">STEP 01</span><h3>Выбери комплектующие</h3><p>Укажи видеокарту, процессор, объём ОЗУ и разрешение экрана.</p></article><article class="guide-card"><span class="num">STEP 02</span><h3>Укажи свой стиль</h3><p>Выбери, что важнее: плавность, универсальность или комфортное наведение.</p></article><article class="guide-card"><span class="num">STEP 03</span><h3>Примени и проверь</h3><p>Перенеси параметры в игру и проверь FPS и ощущения в тренировке.</p></article></div></div></section>
+<section class="wrap" id="about" style="padding:48px 0 35px"><div class="section-head"><div><h2>О проекте</h2><p>Настройки — это отправная точка, а не гарантия победы.</p></div></div><p style="max-width:780px;color:#555;font-size:14px">ROB RUN Optimization — независимый помощник по подбору настроек. Рекомендации основаны на выбранном оборудовании и общих принципах производительности и видимости. Фактический FPS зависит от обновлений игры, драйверов, температуры и конкретной сцены. Чувствительность мыши индивидуальна: начинай с предложенного значения и корректируй его небольшими шагами.</p></section>
+</main><footer class="footer wrap"><span><b>ROB RUN Optimization</b> · Неофициальный фанатский проект</span><span>Не связан с KEFIR. Версия 1.2</span></footer><div class="toast" id="toast">Настройки скопированы</div>
+<script>
+const $=id=>document.getElementById(id);
+const themeSelect=$('themeSelect');
+let savedTheme='system';try{savedTheme=localStorage.getItem('robRunTheme')||'system'}catch(e){}
+function applyTheme(theme){document.body.dataset.theme=theme;themeSelect.value=theme;const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=theme==='dark'?'#101010':'#ffffff';try{localStorage.setItem('robRunTheme',theme)}catch(e){}}
+applyTheme(savedTheme);themeSelect.addEventListener('change',()=>applyTheme(themeSelect.value));
+$('priority').addEventListener('input',()=>{$('priorityValue').textContent=['Максимум FPS','Баланс','Качество'][+$('priority').value]});
+function build(){
+ const gpu=$('gpu').value,cpu=$('cpu').value,ram=+$('ram').value,res=$('res').value,hz=+$('hz').value,dpi=Math.max(100,Math.min(26000,+$('dpi').value||650)),style=$('style').value,priority=+$('priority').value;
+ let power={entry:0,mid:1,'3060ti':2,upper:3,high:4,amd:2}[gpu];
+ let heavy=(res==='4k'?2:res==='1440'?1:0)+(ram===8?1:0)+(cpu==='older'?1:0);
+ let low=priority===0||power-heavy<=0;let ultra=priority===2&&power-heavy>=3;
+ let aa=low?'FXAA / низкое':ultra?'MSAA x4':'MSAA x2';
+ let textures=ram>=16&&power>=1?'Высокое':'Среднее';
+ let view=(power-heavy>=1&&style!=='fps')?'Высокая':'Средняя';
+ let render=res==='4k'?(low?'0,75–0,85':'0,9–1,0'):res==='1440'?(low?'0,85–0,95':'1,0'):'1,0';
+ let sens=style==='close'?0.40:style==='range'?0.34:0.37;
+ let ads=style==='close'?0.34:style==='range'?0.29:0.32;
+ if(dpi>=1200){sens-=0.04;ads-=0.03}else if(dpi<=500){sens+=0.03;ads+=0.02}
+ sens=Math.max(.2,Math.min(.6,sens));ads=Math.max(.18,Math.min(.5,ads));
+ let title=style==='close'?'PvP / Close Combat':style==='range'?'PvP / Precision':style==='fps'?'PvP / Stable FPS':'PvP / Balanced';
+ let rows=[['Полноэкранный режим','ВКЛ'],['Разрешение экрана',res==='1080'?'1920×1080':res==='1440'?'2560×1440':'3840×2160'],['Разрешение рендера',render],['Вертикальная синхронизация','ВЫКЛ'],['Сглаживание',aa],['Постобработка','ВЫКЛ'],['HDR','ВЫКЛ'],['Размытие в движении','ВЫКЛ'],['Глубина резкости','ВЫКЛ'],['HBAO','ВЫКЛ'],['Отражения окружения','ВЫКЛ'],['Адаптация глаз','ВЫКЛ'],['Дополнительный свет','ВЫКЛ'],['Тени','Низкое качество'],['Тени от дополнительного света','ВЫКЛ'],['Качество текстур',textures],['Уровень детализации',view==='Высокая'?'0,9–1,0':'0,7–0,9'],['Дальность видимости объектов',view],['Вода','Низкое качество'],['Трава','Низкое качество'],['Дистанция отрисовки травы','Низкая'],['Общая чувствительность',sens.toFixed(2).replace('.',',')],['Чувствительность прицела',ads.toFixed(2).replace('.',',')],['Инверсия мыши по вертикали','ВЫКЛ'],['Динамическое отображение разброса','ВКЛ'],['Прицеливание удержанием','По предпочтению'],['Бег удержанием','По предпочтению'],['Приседание удержанием','По предпочтению']];
+ $('profileTitle').textContent=title;$('profileDesc').textContent=`${$('gpu').selectedOptions[0].text} · ${ram} ГБ RAM · ${hz} Гц · ${dpi} DPI`;
+ $('settings').innerHTML=rows.map(([a,b])=>`<div class="setting"><small>${a}</small><strong>${b}</strong></div>`).join('');
+ $('reason').textContent=`Профиль рассчитан как стартовый ориентир. При ${hz} Гц выключенная V-Sync обычно помогает избежать дополнительной задержки ввода; если заметны разрывы изображения, попробуй ограничение FPS или адаптивную синхронизацию в драйвере. Чувствительность зависит от личного контроля мыши — тестируй в одинаковых условиях.`;
+ $('empty').classList.add('hide');$('result').classList.add('show');
+ window.currentConfig=`ROB RUN Optimization\n${title}\n${$('profileDesc').textContent}\n\n`+rows.map(([a,b])=>`${a}: ${b}`).join('\n')+'\n\nЭто стартовые рекомендации, проверь их в игре.';
+}
+$('generate').addEventListener('click',build);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.currentConfig);$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}catch(e){const t=document.createElement('textarea');t.value=window.currentConfig;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}});
+$('print').addEventListener('click',()=>window.print());
+</script>
+</body></html>
